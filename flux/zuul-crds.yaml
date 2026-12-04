@@ -1,0 +1,58 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: zuul-crds
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./crds
+  prune: false
+  wait: true
+  sourceRef:
+    name: flux-system # Must match the GitRepository name created by your FluxInstance
+    kind: GitRepository
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: zuul-dependencies
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./dependencies
+  prune: false
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system # Must match the GitRepository name created by your FluxInstance
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: zuul-operator
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./zuul-operator
+  depends-on: zuul-dependencies
+  prune: false
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system # Must match the GitRepository name created by your FluxInstance
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: zuul
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./zuul
+  depends-on: zuul-operator
+  prune: false
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system # Must match the GitRepository name created by your FluxInstance
