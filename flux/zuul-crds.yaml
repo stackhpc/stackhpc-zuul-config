@@ -35,7 +35,8 @@ metadata:
 spec:
   interval: 10m
   path: ./zuul-operator
-  dependsOn: zuul-dependencies
+  dependsOn:
+    - name: zuul-dependencies
   prune: false
   wait: true
   sourceRef:
@@ -50,7 +51,8 @@ metadata:
 spec:
   interval: 10m
   path: ./zuul
-  dependsOn: zuul-operator
+  dependsOn:
+    - name: zuul-operator
   prune: false
   wait: true
   sourceRef:
