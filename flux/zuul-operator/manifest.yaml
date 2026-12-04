@@ -17,11 +17,9 @@ metadata:
 spec:
   interval: 30s
   releaseName: zuul-operator
-  chart:
-    spec:
-      chartRef:
-        kind: OCIRepository
-        name: zuul-operator
+  chartRef:
+    kind: OCIRepository
+    name: zuul-operator
   install:
     crds: CreateReplace
     strategy:
