@@ -18,6 +18,7 @@ spec:
   releaseName: zuul-operator
   chart:
     spec:
+      chart: zuul-operator
       version: 1.16.0
       sourceRef:
         kind: HelmRepository
