@@ -50,7 +50,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./flux/zuul
+  path: ./flux/zuul-config
   dependsOn:
     - name: zuul-operator
   prune: false
