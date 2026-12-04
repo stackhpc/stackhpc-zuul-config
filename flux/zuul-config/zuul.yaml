@@ -3,6 +3,7 @@ apiVersion: operator.zuul-ci.org/v1alpha2
 kind: Zuul
 metadata:
   name: stackhpc-zuul
+  namespace: zuul
 spec:
   auth:
     google_auth:
