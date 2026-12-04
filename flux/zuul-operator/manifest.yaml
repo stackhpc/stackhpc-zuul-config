@@ -1,0 +1,41 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: zuul-operator
+  namespace: zuul
+spec:
+  interval: 30s
+  url: oci://ghcr.io/stackhpc/zuul-operator/zuul-operator
+  ref:
+    semver: "1.16.0"
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: zuul-operator
+  namespace: zuul
+spec:
+  interval: 30s
+  releaseName: zuul-operator
+  chartRef:
+    kind: OCIRepository
+    name: zuul-operator
+  install:
+    crds: CreateReplace
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 3m
+    remediation:
+      retries: 3 # Number of retries before giving up
+      remediateLastFailure: true # Automatically remediate the last failure
+  upgrade:
+    force: true
+    crds: CreateReplace
+    strategy:
+      name: RetryOnFailure
+      retryInterval: 3m
+    remediation:
+      retries: 3 # Number of retries before giving up
+      remediateLastFailure: true # Automatically remediate the last failure
+      strategy: rollback
+  valuesFrom: []
