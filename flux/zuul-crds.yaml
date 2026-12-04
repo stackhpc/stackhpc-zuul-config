@@ -34,7 +34,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: .flux/zuul-operator
+  path: ./flux/zuul-operator
   dependsOn:
     - name: zuul-dependencies
   prune: false
