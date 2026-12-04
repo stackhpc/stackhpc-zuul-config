@@ -5,4 +5,5 @@ metadata:
 resources:
   - https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.3.0/standard-install.yaml
   - https://projectcontour.io/quickstart/contour-gateway-provisioner.yaml
+  - https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/v1.18.0/deploy/crd.yaml
   - https://raw.githubusercontent.com/stackhpc/zuul-operator/refs/heads/stackhpc/deploy/crds/zuul-ci_v1alpha2_zuul_crd.yaml

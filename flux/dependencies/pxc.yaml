@@ -13,28 +13,12 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: pxc-operator-crds
+  name: pxc-operator
   namespace: flux-system
 spec:
   interval: 1h
-  path: ./deploy/crd.yaml
-  prune: false # Keep CRDs safe from accidental deletion
-  wait: true
-  sourceRef:
-    kind: GitRepository
-    name: percona-xtradb-cluster-operator
----
-apiVersion: kustomize.toolkit.fluxcd.io/v1
-kind: Kustomization
-metadata:
-  name: pxc-operator-bundle
-  namespace: flux-system
-spec:
-  interval: 1h
-  path: ./deploy/bundle.yaml
+  path: ./deploy/
   prune: true
-  dependsOn:
-    - name: pxc-operator-crds
   sourceRef:
     kind: GitRepository
     name: percona-xtradb-cluster-operator
