@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./crds
+  path: ./flux/crds
   prune: false
   wait: true
   sourceRef:
@@ -20,7 +20,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./dependencies
+  path: ./flux/dependencies
   prune: false
   wait: true
   sourceRef:
@@ -34,7 +34,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./zuul-operator
+  path: .flux/zuul-operator
   dependsOn:
     - name: zuul-dependencies
   prune: false
@@ -50,7 +50,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./zuul
+  path: ./flux/zuul
   dependsOn:
     - name: zuul-operator
   prune: false
