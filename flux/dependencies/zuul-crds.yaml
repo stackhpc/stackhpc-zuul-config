@@ -6,7 +6,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: ./dependencies/crds.yaml
+  path: ./crds/
   prune: false
   wait: true
   sourceRef:
