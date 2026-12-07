@@ -16,6 +16,26 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
+  name: zuul-secrets
+  namespace: flux-system
+spec:
+  interval: 10m
+  path: ./flux/secrets
+  dependsOn:
+    - name: zuul-operator
+  prune: false
+  wait: true
+  decryption:
+    provider: sops
+    secretRef:
+      name: "sops-private-key"
+  sourceRef:
+    kind: GitRepository
+    name: flux-system # Must match the GitRepository name created by your FluxInstance
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
   name: zuul-dependencies
   namespace: flux-system
 spec:
