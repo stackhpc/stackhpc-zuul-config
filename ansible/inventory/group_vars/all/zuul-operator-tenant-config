@@ -22,10 +22,15 @@ zuul_operator_tenant_config:
             - include: []
               projects:
                 - ansible/ansible
+                - gnocchixyz/gnocchi
+                - metal3-io/baremetal-operator
+                - metal3-io/ironic-image
+                - metal3-io/ironic-standalone-operator
                 - novnc/novnc
                 - sqlalchemy/alembic
                 - sqlalchemy/sqlalchemy
                 - svinota/pyroute2
+                - vexxhost/magnum-cluster-api
         opendev:
           untrusted-projects:
             - opendev/base-jobs:
@@ -68,7 +73,8 @@ zuul_operator_tenant_config:
                       - stable/2026.1
                 - openstack/ironic-inspector:
                     include-branches:
-                      - stable/2025.1
+                      - stable/2025.2
+                      - unmaintained/2025.1
                 - openstack/ironic-tempest-plugin:
                     include-branches: *upstream_branches
                 - openstack/kayobe:
@@ -106,7 +112,7 @@ zuul_operator_tenant_config:
                     include-branches: *upstream_branches
                 # only master branch
                 - openstack/whitebox-tempest-plugin
-                - x/cursive
+                - openstack/cursive
                 - x/devstack-plugin-tobiko
                 - x/devstack-plugin-glusterfs
             - include: []
@@ -138,16 +144,24 @@ zuul_operator_tenant_config:
                 - openstack/api-site
                 - openstack/automaton
                 - openstack/barbican
+                - openstack/bifrost
+                - openstack/blazar
+                - openstack/blazar-dashboard
+                - openstack/blazar-nova
                 - openstack/ceilometer
                 - openstack/ceilometermiddleware
                 - openstack/cinder
                 - openstack/cinder-tempest-plugin
+                - openstack/cloudkitty
+                - openstack/cloudkitty-dashboard
                 - openstack/codegenerator
                 - openstack/contributor-guide
                 - openstack/debtcollector
                 - openstack/designate
                 - openstack/designate-dashboard
                 - openstack/designate-tempest-plugin
+                - openstack/devstack-plugin-jaeger
+                - openstack/devstack-plugin-lustre
                 - openstack/diskimage-builder
                 - openstack/election
                 - openstack/futurist
@@ -161,6 +175,7 @@ zuul_operator_tenant_config:
                 - openstack/heat-dashboard
                 - openstack/heat-templates
                 - openstack/ideas
+                - openstack/ironic-prometheus-exporter
                 - openstack/ironic-python-agent
                 - openstack/ironic-python-agent-builder
                 - openstack/ironic-ui
@@ -169,12 +184,15 @@ zuul_operator_tenant_config:
                 - openstack/keystonemiddleware
                 - openstack/kuryr-kubernetes
                 - openstack/magnum
+                - openstack/magnum-capi-helm
                 - openstack/magnum-ui
                 - openstack/manila
                 - openstack/manila-ui
                 - openstack/masakari
+                - openstack/masakari-dashboard
                 - openstack/masakari-monitors
                 - openstack/mistral
+                - openstack/mistral-dashboard
                 - openstack/monasca-agent
                 - openstack/monasca-api
                 - openstack/monasca-common
@@ -186,14 +204,17 @@ zuul_operator_tenant_config:
                 - openstack/monasca-transform
                 - openstack/monasca-ui
                 - openstack/networking-bagpipe
+                - openstack/networking-baremetal
                 - openstack/networking-bgpvpn
                 - openstack/networking-generic-switch
                 - openstack/networking-sfc
                 - openstack/neutron
                 - openstack/neutron-dynamic-routing
                 - openstack/neutron-fwaas
+                - openstack/neutron-fwaas-dashboard
                 - openstack/neutron-lib
                 - openstack/neutron-vpnaas
+                - openstack/neutron-vpnaas-dashboard
                 - openstack/octavia
                 - openstack/octavia-dashboard
                 - openstack/octavia-lib
@@ -233,6 +254,7 @@ zuul_operator_tenant_config:
                 - openstack/pycadf
                 - openstack/python-barbicanclient
                 - openstack/python-designateclient
+                - openstack/python-glanceclient
                 - openstack/python-ironicclient
                 - openstack/python-magnumclient
                 - openstack/python-manilaclient
@@ -246,19 +268,26 @@ zuul_operator_tenant_config:
                 - openstack/releases
                 - openstack/security-doc
                 - openstack/service-types-authority
+                - openstack/skyline-apiserver
+                - openstack/skyline-console
                 - openstack/stackviz
                 - openstack/stevedore
                 - openstack/swift
                 - openstack/sushy
                 - openstack/sushy-tools
+                - openstack/tacker
+                - openstack/tacker-horizon
                 - openstack/tap-as-a-service
                 - openstack/taskflow
                 - openstack/tenks
                 - openstack/tooz
                 - openstack/training-guides
                 - openstack/tripleo-ci
+                - openstack/trove
+                - openstack/trove-dashboard
                 - openstack/virtualbmc
                 - openstack/watcher
+                - openstack/watcher-dashboard
                 - openstack/watcher-tempest-plugin
                 - openstack/xstatic-angular
                 - openstack/xstatic-angular-bootstrap
