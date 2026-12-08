@@ -50,7 +50,7 @@ zuul_operator_tenant_config:
                 - openstack/barbican-tempest-plugin:
                     include-branches: &upstream_branches
                       - master
-                      - stable/2025.1
+                      - unmaintained/2025.1
                       - stable/2026.1
                 - openstack/castellan:
                     include-branches: *upstream_branches
@@ -65,12 +65,10 @@ zuul_operator_tenant_config:
                 - openstack/grenade
                 - openstack/horizon:
                     include-branches: *upstream_branches
-                    shadow:
-                      - stackhpc/horizon
                 - openstack/ironic:
                     include-branches:
                       - master
-                      - stable/2025.1
+                      - unmaintained/2025.1
                       - stable/2025.2
                       - stable/2026.1
                     shadow:
@@ -362,12 +360,10 @@ zuul_operator_tenant_config:
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
-            - stackhpc/horizon:
-                include-branches:
-                  - stackhpc/2025.1
             - stackhpc/ironic:
                 include-branches:
                   - stackhpc/2025.1
+                  - stackhpc/2026.1
             - stackhpc/keystone:
                 include-branches:
                   - stackhpc/2025.1
