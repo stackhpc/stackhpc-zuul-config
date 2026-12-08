@@ -353,45 +353,56 @@ zuul_operator_tenant_config:
             - stackhpc/ansible-collection-cephadm
             - stackhpc/ansible-collection-hashicorp
             - stackhpc/bifrost:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/blazar:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/cinder:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/cloudkitty-dashboard:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/ironic:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/keystone:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
             - stackhpc/manila:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/networking-generic-switch:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/neutron:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/nova:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/requirements:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
