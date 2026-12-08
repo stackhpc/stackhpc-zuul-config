@@ -60,4 +60,4 @@ zuul_operator_cr: |
     web:
       count: 3
       root: "https://zuul.stackhpc.com"
-    zuulImageVersion: "14.2.0"
+    zuulImageVersion: "15.0.0"
