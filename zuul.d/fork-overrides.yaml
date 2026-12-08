@@ -6,9 +6,58 @@
 # release branch for each job that only runs with it.
 
 - project:
+    name: stackhpc/bifrost
+    check:
+      jobs:
+        - kolla-ansible-ubuntu-bifrost:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+- project:
+    name: stackhpc/blazar
+    check:
+      jobs:
+        - blazar-tempest-plugin-base:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+        - blazar-tempest-plugin-base:
+            branches: ^stackhpc/2026\.1$
+            override-checkout: stable/2026.1
+        - blazar-tempest-plugin-ipv6-only:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+        - blazar-tempest-plugin-ipv6-only:
+            branches: ^stackhpc/2026\.1$
+            override-checkout: stable/2026.1
+        - blazar-tempest-plugin-jammy:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+    gate:
+      jobs:
+        - blazar-tempest-plugin-base:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+        - blazar-tempest-plugin-base:
+            branches: ^stackhpc/2026\.1$
+            override-checkout: stable/2026.1
+        - blazar-tempest-plugin-ipv6-only:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+        - blazar-tempest-plugin-ipv6-only:
+            branches: ^stackhpc/2026\.1$
+            override-checkout: stable/2026.1
+        - blazar-tempest-plugin-jammy:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+- project:
     name: stackhpc/cinder
     check:
       jobs:
+        - cinder-for-glance-optimized:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+        - cinder-for-glance-optimized:
+            branches: ^stackhpc/2026\.1$
+            override-checkout: stable/2026.1
         - cinder-grenade-mn-sub-volbak:
             branches: ^stackhpc/2026\.1$
             override-checkout: stable/2026.1
@@ -34,6 +83,18 @@
             branches: ^stackhpc/2025\.1$
             override-checkout: unmaintained/2025.1
         - cinder-tempest-lvm-multibackend:
+            branches: ^stackhpc/2026\.1$
+            override-checkout: stable/2026.1
+        - cinder-tempest-plugin-lvm-lio-barbican:
+            branches: ^stackhpc/2026\.1$
+            override-checkout: stable/2026.1
+        - cinder-tempest-plugin-lvm-lio-barbican-fips-py311:
+            branches: ^stackhpc/2026\.1$
+            override-checkout: stable/2026.1
+        - cinder-tempest-plugin-protection-functional:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+        - cinder-tempest-plugin-protection-functional:
             branches: ^stackhpc/2026\.1$
             override-checkout: stable/2026.1
         - devstack-plugin-nfs-tempest-full:
@@ -328,6 +389,9 @@
             branches: ^stackhpc/2025\.1$
             override-checkout: unmaintained/2025.1
         - keystone-dsvm-py3-functional-fips:
+            branches: ^stackhpc/2025\.1$
+            override-checkout: unmaintained/2025.1
+        - keystoneclient-devstack-functional:
             branches: ^stackhpc/2025\.1$
             override-checkout: unmaintained/2025.1
         - tempest-full-py3:
