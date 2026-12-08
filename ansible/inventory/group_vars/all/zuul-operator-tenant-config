@@ -324,14 +324,48 @@ zuul_operator_tenant_config:
           untrusted-projects:
             - stackhpc/ansible-collection-cephadm
             - stackhpc/ansible-collection-hashicorp
+            - stackhpc/bifrost:
+                include-branches:
+                  - stackhpc/2025.1
+                  - stackhpc/2026.1
+            - stackhpc/blazar:
+                include-branches:
+                  - stackhpc/2025.1
+                  - stackhpc/2026.1
+            - stackhpc/cinder:
+                include-branches:
+                  - stackhpc/2025.1
+                  - stackhpc/2026.1
+            - stackhpc/cloudkitty-dashboard:
+                include-branches:
+                  - stackhpc/2025.1
+                  - stackhpc/2026.1
+            - stackhpc/horizon:
+                include-branches:
+                  - stackhpc/2025.1
+            - stackhpc/ironic:
+                include-branches:
+                  - stackhpc/2025.1
+            - stackhpc/keystone:
+                include-branches:
+                  - stackhpc/2025.1
             - stackhpc/manila:
                 include-branches:
                   - stackhpc/2025.1
+                  - stackhpc/2026.1
+            - stackhpc/networking-generic-switch:
+                include-branches:
+                  - stackhpc/2025.1
+                  - stackhpc/2026.1
             - stackhpc/neutron:
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/nova:
+                include-branches:
+                  - stackhpc/2025.1
+                  - stackhpc/2026.1
+            - stackhpc/requirements:
                 include-branches:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
