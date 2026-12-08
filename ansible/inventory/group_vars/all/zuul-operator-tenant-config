@@ -47,13 +47,19 @@ zuul_operator_tenant_config:
               projects:
                 - opendev/grafyaml
                 - openstack/project-config
+                - openstack/ansible-collections-openstack:
+                    include-branches:
+                      - master
                 - openstack/barbican-tempest-plugin:
                     include-branches: &upstream_branches
                       - master
                       - unmaintained/2025.1
                       - stable/2026.1
+                - openstack/blazar-tempest-plugin
                 - openstack/castellan:
                     include-branches: *upstream_branches
+                - openstack/cinder-tempest-plugin
+                - openstack/codegenerator
                 - openstack/cyborg:
                     include-branches: *upstream_branches
                 - openstack/cyborg-tempest-plugin
@@ -85,6 +91,7 @@ zuul_operator_tenant_config:
                     include-branches: *upstream_branches
                 - openstack/kayobe-config-dev:
                     include-branches: *upstream_branches
+                - openstack/keystone-tempest-plugin
                 - openstack/kolla:
                     include-branches: *upstream_branches
                 - openstack/kolla-ansible:
@@ -106,6 +113,8 @@ zuul_operator_tenant_config:
                     include-branches: *upstream_branches
                 - openstack/osprofiler
                 - openstack/python-cyborgclient:
+                    include-branches: *upstream_branches
+                - openstack/python-keystoneclient:
                     include-branches: *upstream_branches
                 - openstack/rally-openstack
                 - openstack/requirements:
@@ -143,7 +152,6 @@ zuul_operator_tenant_config:
                 - opendev/publications
                 - opendev/system-config
                 - openstack/ansible-collection-kolla
-                - openstack/ansible-collections-openstack
                 - openstack/aodh
                 - openstack/api-site
                 - openstack/automaton
@@ -161,12 +169,11 @@ zuul_operator_tenant_config:
                 - openstack/cinder:
                     shadow:
                       - stackhpc/cinder
-                - openstack/cinder-tempest-plugin
+                - openstack/cinderlib
                 - openstack/cloudkitty
                 - openstack/cloudkitty-dashboard:
                     shadow:
                       - stackhpc/cloudkitty-dashboard
-                - openstack/codegenerator
                 - openstack/contributor-guide
                 - openstack/debtcollector
                 - openstack/designate
@@ -273,6 +280,7 @@ zuul_operator_tenant_config:
                 - openstack/placement
                 - openstack/pycadf
                 - openstack/python-barbicanclient
+                - openstack/python-blazarclient
                 - openstack/python-designateclient
                 - openstack/python-glanceclient
                 - openstack/python-ironicclient
