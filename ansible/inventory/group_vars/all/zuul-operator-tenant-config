@@ -350,8 +350,14 @@ zuul_operator_tenant_config:
                 - x/tobiko
         github:
           untrusted-projects:
-            - stackhpc/ansible-collection-cephadm
-            - stackhpc/ansible-collection-hashicorp
+            - stackhpc/ansible-collection-cephadm:
+                exclude-unprotected-branches: false
+                include-branches:
+                  - master
+            - stackhpc/ansible-collection-hashicorp:
+                exclude-unprotected-branches: false
+                include-branches:
+                  - master
             - stackhpc/bifrost:
                 exclude-unprotected-branches: false
                 include-branches:
@@ -407,10 +413,12 @@ zuul_operator_tenant_config:
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/stackhpc-kayobe-config:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc/2024.1
                   - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/zuul-operator:
+                exclude-unprotected-branches: false
                 include-branches:
                   - stackhpc
