@@ -1,0 +1,37 @@
+apiVersion: policies.kyverno.io/v1 # Adjust to v1beta1 if shown in step 1
+kind: NamespacedMutatingPolicy
+metadata:
+  name: patch-zuul-executor-bwrap
+  namespace: zuul
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  matchConditions:
+    - name: is-zuul-executor
+      expression: >
+        has(object.metadata.labels) &&
+        'app.kubernetes.io/component' in object.metadata.labels &&
+        object.metadata.labels['app.kubernetes.io/component'] == 'zuul-executor'
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >
+          Object{
+            spec: Object.spec{
+              containers: [
+                Object.spec.containers{
+                  name: "executor",
+                  securityContext: Object.spec.containers.securityContext{
+                    allowPrivilegeEscalation: true,
+                    seccompProfile: Object.spec.containers.securityContext.seccompProfile{
+                      type: "Unconfined"
+                    }
+                  }
+                }
+              ]
+            }
+          }
