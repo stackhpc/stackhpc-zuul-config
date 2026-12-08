@@ -333,6 +333,7 @@ zuul_operator_tenant_config:
                   - stackhpc/2026.1
             - stackhpc/nova:
                 include-branches:
+                  - stackhpc/2025.1
                   - stackhpc/2026.1
             - stackhpc/stackhpc-kayobe-config:
                 include-branches:
