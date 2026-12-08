@@ -65,12 +65,16 @@ zuul_operator_tenant_config:
                 - openstack/grenade
                 - openstack/horizon:
                     include-branches: *upstream_branches
+                    shadow:
+                      - stackhpc/horizon
                 - openstack/ironic:
                     include-branches:
                       - master
                       - stable/2025.1
                       - stable/2025.2
                       - stable/2026.1
+                    shadow:
+                      - stackhpc/ironic
                 - openstack/ironic-inspector:
                     include-branches:
                       - stable/2025.2
@@ -108,6 +112,8 @@ zuul_operator_tenant_config:
                 - openstack/rally-openstack
                 - openstack/requirements:
                     include-branches: *upstream_branches
+                    shadow:
+                      - stackhpc/requirements
                 - openstack/tempest:
                     include-branches: *upstream_branches
                 # only master branch
@@ -144,16 +150,24 @@ zuul_operator_tenant_config:
                 - openstack/api-site
                 - openstack/automaton
                 - openstack/barbican
-                - openstack/bifrost
-                - openstack/blazar
+                - openstack/bifrost:
+                    shadow:
+                      - stackhpc/bifrost
+                - openstack/blazar:
+                    shadow:
+                      - stackhpc/blazar
                 - openstack/blazar-dashboard
                 - openstack/blazar-nova
                 - openstack/ceilometer
                 - openstack/ceilometermiddleware
-                - openstack/cinder
+                - openstack/cinder:
+                    shadow:
+                      - stackhpc/cinder
                 - openstack/cinder-tempest-plugin
                 - openstack/cloudkitty
-                - openstack/cloudkitty-dashboard
+                - openstack/cloudkitty-dashboard:
+                    shadow:
+                      - stackhpc/cloudkitty-dashboard
                 - openstack/codegenerator
                 - openstack/contributor-guide
                 - openstack/debtcollector
@@ -179,14 +193,18 @@ zuul_operator_tenant_config:
                 - openstack/ironic-python-agent
                 - openstack/ironic-python-agent-builder
                 - openstack/ironic-ui
-                - openstack/keystone
+                - openstack/keystone:
+                    shadow:
+                      - stackhpc/keystone
                 - openstack/keystoneauth
                 - openstack/keystonemiddleware
                 - openstack/kuryr-kubernetes
                 - openstack/magnum
                 - openstack/magnum-capi-helm
                 - openstack/magnum-ui
-                - openstack/manila
+                - openstack/manila:
+                    shadow:
+                      - stackhpc/manila
                 - openstack/manila-ui
                 - openstack/masakari
                 - openstack/masakari-dashboard
@@ -206,9 +224,13 @@ zuul_operator_tenant_config:
                 - openstack/networking-bagpipe
                 - openstack/networking-baremetal
                 - openstack/networking-bgpvpn
-                - openstack/networking-generic-switch
+                - openstack/networking-generic-switch:
+                    shadow:
+                      - stackhpc/networking-generic-switch
                 - openstack/networking-sfc
-                - openstack/neutron
+                - openstack/neutron:
+                    shadow:
+                      - stackhpc/neutron
                 - openstack/neutron-dynamic-routing
                 - openstack/neutron-fwaas
                 - openstack/neutron-fwaas-dashboard
