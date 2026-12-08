@@ -348,6 +348,7 @@ zuul_operator_tenant_config:
                 - starlingx/governance
                 - starlingx/specs
                 - zuul/nodepool
+                - zuul/zuul-operator
                 - x/group-based-policy
                 - x/group-based-policy-automation
                 - x/group-based-policy-ui
