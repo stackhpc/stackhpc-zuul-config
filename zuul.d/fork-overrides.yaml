@@ -85,12 +85,6 @@
         - cinder-tempest-lvm-multibackend:
             branches: ^stackhpc/2026\.1$
             override-checkout: stable/2026.1
-        - cinder-tempest-plugin-lvm-lio-barbican:
-            branches: ^stackhpc/2026\.1$
-            override-checkout: stable/2026.1
-        - cinder-tempest-plugin-lvm-lio-barbican-fips-py311:
-            branches: ^stackhpc/2026\.1$
-            override-checkout: stable/2026.1
         - cinder-tempest-plugin-protection-functional:
             branches: ^stackhpc/2025\.1$
             override-checkout: unmaintained/2025.1
@@ -184,27 +178,6 @@
             branches: ^stackhpc/2025\.1$
             override-checkout: unmaintained/2025.1
         - tempest-ipv6-only:
-            branches: ^stackhpc/2026\.1$
-            override-checkout: stable/2026.1
-- project:
-    name: stackhpc/cloudkitty-dashboard
-    check:
-      jobs:
-        - horizon-tox-python3-django42:
-            branches: ^stackhpc/2025\.1$
-            override-checkout: unmaintained/2025.1
-        - horizon-tox-python3-django42:
-            branches: ^stackhpc/2026\.1$
-            override-checkout: stable/2026.1
-        - horizon-tox-python3-django52:
-            branches: ^stackhpc/2026\.1$
-            override-checkout: stable/2026.1
-    gate:
-      jobs:
-        - horizon-tox-python3-django42:
-            branches: ^stackhpc/2025\.1$
-            override-checkout: unmaintained/2025.1
-        - horizon-tox-python3-django42:
             branches: ^stackhpc/2026\.1$
             override-checkout: stable/2026.1
 - project:
