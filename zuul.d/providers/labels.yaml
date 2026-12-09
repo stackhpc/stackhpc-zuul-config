@@ -1,4 +1,84 @@
 - label:
+    name: centos-9-stream
+    image: centos-9-stream
+    flavor: ci-v1-medium
+
+- label:
+    name: centos-9-stream-arm64
+    image: centos-9-stream-arm64
+    flavor: ci-v1-medium
+
+- label:
+    name: debian-trixie
+    image: debian-trixie
+    flavor: ci-v1-medium
+
+- label:
+    name: nested-virt-ubuntu-jammy
+    image: ubuntu-jammy
+    flavor: ci-v1-medium
+
+- label:
+    name: nested-virt-ubuntu-noble
+    image: ubuntu-noble
+    flavor: ci-v1-medium
+
+- label:
+    name: rocky-9
+    image: rocky-9
+    flavor: ci-v1-medium
+
+- label:
+    name: rocky-9-arm64
+    image: rocky-9-arm64
+    flavor: ci-v1-medium
+
+- label:
+    name: rocky-9-tenks
+    image: rocky-9
+    flavor: ci-v1-medium
+
+- label:
     name: rocky-10
     image: rocky-10
+    flavor: ci-v1-medium
+
+- label:
+    name: rocky-10-arm64
+    image: rocky-10-arm64
+    flavor: ci-v1-medium
+
+- label:
+    name: rocky-10-tenks
+    image: rocky-10-tenks
+    flavor: ci-v1-medium
+
+- label:
+    name: ubuntu-focal
+    image: ubuntu-focal
+    flavor: ci-v1-medium
+
+- label:
+    name: ubuntu-jammy
+    image: ubuntu-jammy
+    flavor: ci-v1-medium
+
+- label:
+    name: ubuntu-noble
+    image: ubuntu-noble
+    flavor: ci-v1-medium
+
+- label:
+    name: ubuntu-noble-arm64
+    image: ubuntu-noble-arm64
+    flavor: ci-v1-medium
+
+- label:
+    name: ubuntu-noble-tenks
+    image: ubuntu-noble
+    flavor: ci-v1-medium
+
+- label:
+    name: ubuntu-resolute
+    image: ubuntu-resolute
     flavor: ci-v1-medium

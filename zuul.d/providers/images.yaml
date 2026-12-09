@@ -1,4 +1,64 @@
 - image:
+    name: centos-9-stream
+    type: cloud
+    description: CentOS Stream 9 cloud image
+
+- image:
+    name: centos-9-stream-arm64
+    type: cloud
+    description: CentOS Stream 9 arm64 cloud image
+
+- image:
+    name: debian-trixie
+    type: cloud
+    description: Debian 13 (trixie) cloud image
+
+- image:
+    name: rocky-9
+    type: cloud
+    description: Rocky Linux 9 cloud image
+
+- image:
+    name: rocky-9-arm64
+    type: cloud
+    description: Rocky Linux 9 arm64 cloud image
+
+- image:
     name: rocky-10
     type: cloud
     description: Rocky Linux 10 cloud image
+
+- image:
+    name: rocky-10-arm64
+    type: cloud
+    description: Rocky Linux 10 arm64 cloud image
+
+- image:
+    name: rocky-10-tenks
+    type: cloud
+    description: Rocky Linux 10 cloud image for Tenks jobs
+
+- image:
+    name: ubuntu-focal
+    type: cloud
+    description: Ubuntu 20.04 (focal) cloud image
+
+- image:
+    name: ubuntu-jammy
+    type: cloud
+    description: Ubuntu 22.04 (jammy) cloud image
+
+- image:
+    name: ubuntu-noble
+    type: cloud
+    description: Ubuntu 24.04 (noble) cloud image
+
+- image:
+    name: ubuntu-noble-arm64
+    type: cloud
+    description: Ubuntu 24.04 (noble) arm64 cloud image
+
+- image:
+    name: ubuntu-resolute
+    type: cloud
+    description: Ubuntu 26.04 (resolute) cloud image
