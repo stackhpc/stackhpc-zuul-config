@@ -10,6 +10,9 @@
         - nodepool
       auto-floating-ip: false
       boot-from-volume: true
+      # Must be a label attribute: labels don't inherit volume-size from
+      # images, and boot-from-volume quota/launch use the label's value.
+      volume-size: 100
       boot-timeout: 180
       userdata: |-
         #cloud-config
@@ -27,7 +30,6 @@
             sudo: ALL=(ALL) NOPASSWD:ALL
     image-defaults:
       username: zuul
-      volume-size: 100
     launch-timeout: 300
     launch-attempts: 3
     flavors:
