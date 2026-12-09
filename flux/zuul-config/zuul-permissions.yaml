@@ -1,4 +1,4 @@
-apiVersion: policies.kyverno.io/v1 # Adjust to v1beta1 if shown in step 1
+apiVersion: policies.kyverno.io/v1 
 kind: NamespacedMutatingPolicy
 metadata:
   name: patch-zuul-executor-bwrap
