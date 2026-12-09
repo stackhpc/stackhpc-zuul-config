@@ -253,8 +253,10 @@ class Resolver:
         stable = sorted({v.branch for v in variants
                          if v.branch and v.branch.startswith("stable/")})
         newest = stable[-1] if stable else "master"
-        self.assumed.add(f"{project}@{branch}")
-        return [v for v in variants if v.branch == newest]
+        assumed = [v for v in variants if v.branch == newest]
+        if assumed:
+            self.assumed.add(f"{project}@{branch}")
+        return assumed
 
     def runs(self, name, override=None, seen=()):
         if name is None or name == "base" or name in seen:

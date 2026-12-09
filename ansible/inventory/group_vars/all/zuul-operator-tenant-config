@@ -77,6 +77,8 @@ zuul_operator_tenant_config:
                       - unmaintained/2025.1
                       - stable/2025.2
                       - stable/2026.1
+                    exclude:
+                      - nodeset
                     shadow:
                       - stackhpc/ironic
                 - openstack/ironic-inspector:
@@ -119,6 +121,8 @@ zuul_operator_tenant_config:
                 - openstack/rally-openstack
                 - openstack/requirements:
                     include-branches: *upstream_branches
+                    exclude:
+                      - project-template
                     shadow:
                       - stackhpc/requirements
                 - openstack/tempest:
@@ -253,6 +257,7 @@ zuul_operator_tenant_config:
                 - openstack/os-refresh-config
                 - openstack/os-test-images
                 - openstack/osc-lib
+                - openstack/openstack-ansible-os_keystone
                 - openstack/openstack-manuals
                 - openstack/ossa
                 - openstack/oslo.cache
@@ -343,6 +348,7 @@ zuul_operator_tenant_config:
                 - starlingx/governance
                 - starlingx/specs
                 - zuul/nodepool
+                - zuul/zuul-operator
                 - x/group-based-policy
                 - x/group-based-policy-automation
                 - x/group-based-policy-ui
