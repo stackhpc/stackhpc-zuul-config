@@ -1,0 +1,59 @@
+---
+# Jobs the forks request that cannot run in this tenant, even with
+# override-checkout.  tools/fork-overrides.py --fail-on-unrunnable fails
+# for any other job that cannot run.
+#
+# job is a regex (full match); forks and releases optionally narrow it.
+
+- job: grenade-skip-level
+  reason: >-
+    Only defined on grenade unmaintained/2024.1 and older; upstream
+    replaced it with grenade-skip-level-always.
+
+- job: neutron-linuxbridge-tempest
+  forks: [stackhpc/nova]
+  releases: ["2025.1"]
+  reason: Only defined on neutron unmaintained/2024.1 and older.
+
+- job: manila-tempest-plugin-lustre(-scenario)?
+  forks: [stackhpc/manila]
+  reason: >-
+    Branch-limited to master and stable/2026.2 onwards in
+    manila-tempest-plugin.
+
+- job: build-wheel-cache-ubuntu-(focal|jammy)
+  forks: [stackhpc/requirements]
+  reason: build-wheel-cache-base in openstack-zuul-jobs only runs on master.
+
+- job: cinder-tempest-plugin-lvm-lio-barbican(-fips|-fips-py311)?
+  forks: [stackhpc/cinder]
+  reason: >-
+    cinder-tempest-plugin is branchless, so override-checkout does not
+    apply to it, and cinder-tempest-plugin-lvm-barbican-base only matches
+    master and stable/* branch names.
+
+- job: keystone-protection-functional
+  forks: [stackhpc/keystone]
+  releases: ["2025.1"]
+  reason: >-
+    Its parent keystone-tempest only exists on openstack/keystone master,
+    which the tenant does not load jobs from.
+
+- job: kolla-ansible-ubuntu-bifrost
+  forks: [stackhpc/bifrost]
+  releases: ["2026.1"]
+  reason: Removed from kolla-ansible after 2025.1.
+
+- job: bifrost-slurp-upgrade-ubuntu-jammy
+  forks: [stackhpc/bifrost]
+  releases: ["2026.1"]
+  reason: >-
+    Defined upstream on bifrost unmaintained/2025.1 and stable/2025.2 only;
+    the bifrost fork's definitions shadow upstream's.
+
+- job: bifrost-(keystone-)?collections-src
+  forks: [stackhpc/bifrost]
+  releases: ["2025.1"]
+  reason: >-
+    Their noble parent jobs only exist on the bifrost fork's
+    stackhpc/2026.1.
