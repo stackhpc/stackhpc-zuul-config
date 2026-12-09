@@ -50,7 +50,7 @@ zuul_operator_gateway_api_httproutes:
           - path:
               type: PathPrefix
               value: /
-        - backendRefs:
+          backendRefs:
           - kind: Service
             name: zuul-web
             port: 9000
