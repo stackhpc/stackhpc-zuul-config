@@ -1,0 +1,45 @@
+apiVersion: fluxcd.controlplane.io/v1
+kind: FluxInstance
+metadata:
+  name: flux
+  namespace: flux-system
+  annotations:
+    fluxcd.controlplane.io/reconcileEvery: "1h"
+    fluxcd.controlplane.io/reconcileTimeout: "10m"
+spec:
+  distribution:
+    version: "2.x"
+    registry: "ghcr.io/fluxcd"
+    artifact: "oci://ghcr.io/controlplaneio-fluxcd/flux-operator-manifests"
+  components:
+    - source-controller # default
+    - source-watcher
+    - kustomize-controller # default
+    - helm-controller # default
+    - notification-controller # default
+    - image-reflector-controller
+    - image-automation-controller
+  cluster:
+    type: kubernetes
+    size: small
+    multitenant: false # default
+    networkPolicy: true # default
+    domain: "cluster.local" # default
+  kustomize:
+    patches:
+      - target:
+          kind: Kustomization
+          name: flux-system
+        patch: |
+          - op: add
+            path: /spec/decryption
+            value:
+              provider: sops
+              secretRef:
+                name: "sops-private-key"
+  sync:
+    kind: GitRepository
+    url: "https://github.com/stackhpc/stackhpc-zuul-config.git"
+    ref: "refs/heads/DEV-2201-zuul-sre"
+    path: "./flux/"
+    interval: "30s"
