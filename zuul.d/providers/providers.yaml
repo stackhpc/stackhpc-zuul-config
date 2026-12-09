@@ -9,6 +9,7 @@
       security-groups:
         - nodepool
       auto-floating-ip: false
+      boot-from-volume: true
       boot-timeout: 180
       userdata: |-
         #cloud-config
@@ -26,16 +27,59 @@
             sudo: ALL=(ALL) NOPASSWD:ALL
     image-defaults:
       username: zuul
+      volume-size: 100
     launch-timeout: 300
     launch-attempts: 3
     flavors:
       - name: ci-v1-medium
         flavor-name: ci.v1.medium
+    # Image IDs from `openstack image list`; update them when an image is
+    # refreshed (zuul-launcher cloud images have no name lookup).
     images:
+      - name: centos-9-stream
+        image-id: 18164826-c9d6-4662-952b-a8fc5ce6da4f  # CentOS-stream9
+      - name: centos-9-stream-arm64
+        image-id: 500d2676-0d9c-479a-8eda-d541ceba7936  # CentOS-stream9-arm64
+      - name: debian-trixie
+        image-id: f965fd00-a57d-4d7f-b1cf-439f79a538d1  # Debian-13
+      - name: rocky-9
+        image-id: fb08f32d-d23c-42bc-8780-db322f7fa921  # Rocky9
+      - name: rocky-9-arm64
+        image-id: 7ae14990-bd29-4886-928c-a6f8129b8cf2  # Rocky9-arm64
       - name: rocky-10
         image-id: 44edb785-4c67-4516-ac6d-5948bea8ed06
+      - name: rocky-10-arm64
+        image-id: 15d3d26f-1717-4700-a2a0-51c84699e97a  # Rocky10-arm64
+      - name: rocky-10-tenks
+        image-id: affefe06-ea0a-4a6a-8e05-adc28e4fab49  # Rocky10
+      - name: ubuntu-focal
+        image-id: eb6d9922-39ed-4269-b96a-8d70a812a9b8  # Ubuntu-20.04
+      - name: ubuntu-jammy
+        image-id: ae2b4c5a-1903-460b-ba2e-39d4f93969ad  # Ubuntu-22.04
+      - name: ubuntu-noble
+        image-id: b709c1c0-f045-4918-9297-43f52a730241  # Ubuntu-24.04
+      - name: ubuntu-noble-arm64
+        image-id: 2eb86d7a-66c3-4c2f-9a97-1f66440307af  # Ubuntu-24.04-arm64
+      - name: ubuntu-resolute
+        image-id: c1ea9a85-eb17-42ae-96b7-3dbbea64b671  # Ubuntu-26.04
     labels:
+      - centos-9-stream
+      - centos-9-stream-arm64
+      - debian-trixie
+      - nested-virt-ubuntu-jammy
+      - nested-virt-ubuntu-noble
+      - rocky-9
+      - rocky-9-arm64
+      - rocky-9-tenks
       - rocky-10
+      - rocky-10-arm64
+      - rocky-10-tenks
+      - ubuntu-focal
+      - ubuntu-jammy
+      - ubuntu-noble
+      - ubuntu-noble-arm64
+      - ubuntu-noble-tenks
+      - ubuntu-resolute
 
 - section:
     name: smslab
