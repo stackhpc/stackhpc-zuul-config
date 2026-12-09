@@ -7,6 +7,16 @@ zuul_operator_rbac: |
   
   ---
   
+  # Zuul pods run as the default service account and none of them needs
+  # the Kubernetes API.
+  apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    name: default
+  automountServiceAccountToken: false
+  
+  ---
+  
   apiVersion: rbac.authorization.k8s.io/v1
   kind: ClusterRole
   metadata:
@@ -119,9 +129,6 @@ zuul_operator_rbac: |
   subjects:
   - kind: ServiceAccount
     name: zuul-operator
-    namespace: zuul
-  - kind: ServiceAccount
-    name: default
     namespace: zuul
   roleRef:
     kind: ClusterRole
