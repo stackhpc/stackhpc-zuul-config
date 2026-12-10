@@ -10,6 +10,25 @@
   loop: "{{ zuul.projects.values() | list }}"
   when: item.checkout_description == 'project default branch'
 
+# Grenade copies opendev.org/openstack/<repo> and github.com/stackhpc/<repo>
+# into the same devstack dir and then checks out grenade_to_branch (the
+# upstream branch name), which would drop the change under test and can
+# abort on leftover upstream files. Point that branch at the fork's prepared
+# commit and make the opendev copy identical to the fork.
+- name: Align fork repos with upstream copies for grenade
+  shell: |
+    echo "Processing project: {{ item.name }}"
+    git -C ./{{ item.src_dir }} branch -f {{ zuul.override_checkout }} HEAD
+    rsync -a --delete ./{{ item.src_dir }}/ ./src/opendev.org/openstack/{{ item.short_name }}/
+    echo "Final: $(git -C ./src/opendev.org/openstack/{{ item.short_name }} log --oneline -1)"
+  loop: "{{ zuul.projects.values() | list }}"
+  when:
+    - devstack_bases is defined
+    - zuul.override_checkout is defined
+    - item.canonical_hostname == 'github.com'
+    - item.checkout is match('stackhpc/')
+    - ('opendev.org/openstack/' ~ item.short_name) in zuul.projects
+
 - name: Install doc jobs reqs
   become: true
   ansible.builtin.apt:
