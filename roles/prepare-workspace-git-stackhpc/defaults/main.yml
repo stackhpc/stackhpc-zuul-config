@@ -1,2 +1,56 @@
 ---
 zuul_workspace_root: .
+
+# Packages OpenDev preinstalls via the infra-package-needs DIB element
+# (opendev/zuul-providers); upstream jobs assume them, but our labels
+# boot stock cloud images.
+stackhpc_base_packages_debian:
+  - acl
+  - acpid
+  - at
+  - build-essential
+  - coreutils
+  - cron
+  - dnsutils
+  - git
+  - gnupg2
+  - iproute2
+  - iptables
+  - iputils-ping
+  - parted
+  - python3-dev
+  - rsync
+  - rsyslog
+  - strace
+  - systemd-coredump
+  - tcpdump
+  - traceroute
+  - util-linux
+  - uuid-runtime
+  - wget
+
+stackhpc_base_packages_redhat:
+  - acl
+  - acpid
+  - at
+  - bind-utils
+  - chrony
+  - coreutils
+  - cronie
+  - gcc
+  - git
+  - glibc-devel
+  - gnupg2
+  - iproute
+  - iptables-nft
+  - iputils
+  - make
+  - parted
+  - python3-devel
+  - rsync
+  - rsyslog
+  - strace
+  - tcpdump
+  - traceroute
+  - util-linux
+  - wget
