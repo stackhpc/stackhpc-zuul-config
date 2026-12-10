@@ -44,7 +44,9 @@ HEADER = """\
 # Fork release branches (stackhpc/<release>) match no upstream job
 # variants, so Zuul silently drops devstack-based jobs on the forks.
 # These project-pipeline variants set override-checkout to the upstream
-# release branch for each job that only runs with it.
+# release branch for each job that only runs with it.  Skip-level grenade
+# jobs also set grenade_from_branch to the upstream name of the previous
+# stackhpc release; N-1 grenade jobs are left out.
 """
 
 
@@ -72,33 +74,72 @@ def fork_releases(layout, fork):
             if re.fullmatch(r"stackhpc/\d{4}\.\d", b)]
 
 
-def analyse(layout, repos):
-    """Return (overrides, unrunnable).
+def grenade_kind(chain):
+    """Classify a resolved job chain: None, "n-1" or "skip-level".
 
-    overrides: {(fork, pipeline): [(job, release, upstream_branch)]}
-    unrunnable: [{fork, release, pipeline, job, reason}]
+    Grenade jobs that upgrade from N-2 (skip-level, SLURP...) set
+    grenade_from_branch somewhere in their chain; plain grenade relies on
+    the role default (N-1).
     """
-    overrides, unrunnable = {}, []
+    if not any(v.name == "grenade" for v in chain):
+        return None
+    if any("grenade_from_branch" in v.job_vars for v in chain):
+        return "skip-level"
+    return "n-1"
+
+
+def analyse(layout, repos):
+    """Return (overrides, unrunnable, skipped).
+
+    overrides: {(fork, pipeline): [(job, release, upstream_branch, vars)]}
+    unrunnable: [{fork, release, pipeline, job, reason}]
+    skipped: [{fork, release, pipeline, job, reason}]
+
+    Forks only run grenade from the previous stackhpc release (see
+    roles/prepare-workspace-git-stackhpc): N-1 grenade upgrades from an
+    upstream release StackHPC does not ship, so it is skipped, and
+    skip-level grenade gets grenade_from_branch set to the upstream name of
+    the previous stackhpc release, or is skipped if there is none.
+    """
+    overrides, unrunnable, skipped = {}, [], []
     for fork in sorted(tenant_mod.forks(layout.tenant)):
-        for release in fork_releases(layout, fork):
+        releases = sorted(fork_releases(layout, fork),
+                          key=lambda r: tuple(map(int, r.split("."))))
+        for i, release in enumerate(releases):
             branch = f"stackhpc/{release}"
             upstream = upstream_branch(repos, release)
+            previous = releases[i - 1] if i else None
             for pipeline in layout_mod.PIPELINES:
                 requested = layout.requested(fork, branch, pipeline)
                 for job in sorted(requested):
+                    item = {"fork": fork, "release": release,
+                            "pipeline": pipeline, "job": job}
                     entries = requested[job]
                     if layout.runs(job, branch, entries)[0]:
                         continue
                     ok, why = layout.runs(job, branch, entries, upstream)
-                    if ok:
-                        overrides.setdefault((fork, pipeline), []).append(
-                            (job, release, upstream))
-                    else:
-                        unrunnable.append({
-                            "fork": fork, "release": release,
-                            "pipeline": pipeline, "job": job,
-                            "reason": why})
-    return overrides, unrunnable
+                    if not ok:
+                        unrunnable.append({**item, "reason": why})
+                        continue
+                    kind = grenade_kind(
+                        layout.chain(job, branch, entries, upstream))
+                    job_vars = {}
+                    if kind == "n-1":
+                        skipped.append({**item, "reason": (
+                            "N-1 grenade upgrades from an upstream release "
+                            "StackHPC does not ship")})
+                        continue
+                    if kind == "skip-level":
+                        if not previous:
+                            skipped.append({**item, "reason": (
+                                "no previous stackhpc release to upgrade "
+                                "from")})
+                            continue
+                        job_vars["grenade_from_branch"] = \
+                            upstream_branch(repos, previous)
+                    overrides.setdefault((fork, pipeline), []).append(
+                        (job, release, upstream, job_vars))
+    return overrides, unrunnable, skipped
 
 
 def render(forks, overrides):
@@ -109,10 +150,16 @@ def render(forks, overrides):
             entries = overrides.get((fork, pipeline))
             if not entries:
                 continue
-            stanza[pipeline] = {"jobs": [
-                {job: {"branches": "^" + re.escape(f"stackhpc/{rel}") + "$",
-                       "override-checkout": up}}
-                for job, rel, up in sorted(entries)]}
+            jobs = []
+            for job, rel, up, job_vars in sorted(entries,
+                                                 key=lambda e: e[:3]):
+                variant = {
+                    "branches": "^" + re.escape(f"stackhpc/{rel}") + "$",
+                    "override-checkout": up}
+                if job_vars:
+                    variant["vars"] = job_vars
+                jobs.append({job: variant})
+            stanza[pipeline] = {"jobs": jobs}
         if len(stanza) > 1:
             out.append({"project": stanza})
     return HEADER + "\n" + yaml.dump(out, Dumper=IndentDumper,
@@ -165,10 +212,13 @@ def main():
         log(f"WARNING: {err}")
 
     forks = tenant_mod.forks(tenant)
-    overrides, unrunnable = analyse(layout, repos)
+    overrides, unrunnable, skipped = analyse(layout, repos)
     content = render(forks, overrides)
     count = sum(len(v) for v in overrides.values())
 
+    for s in skipped:
+        log(f"{s['fork']} {s['release']} {s['pipeline']}: {s['job']} "
+            f"skipped: {s['reason']}")
     allowlist = load_allowlist(args.allowlist)
     unexpected = [u for u in unrunnable if not allowed(u, allowlist)]
     for u in unrunnable:

@@ -91,6 +91,7 @@ class Variant:
     matcher: tuple
     parent: object  # str, None (base job), or DEFAULT
     override: str
+    job_vars: dict = dataclasses.field(default_factory=dict)
 
 
 DEFAULT_PARENT = object()
@@ -204,7 +205,8 @@ class Layout:
             matcher = ctx.implied()
         parent = conf["parent"] if "parent" in conf else DEFAULT_PARENT
         variant = Variant(conf["name"], ctx, matcher, parent,
-                          conf.get("override-checkout"))
+                          conf.get("override-checkout"),
+                          conf.get("vars") or {})
         self._job_defs.setdefault(conf["name"], {}).setdefault(
             ctx.project, []).append(variant)
 
@@ -298,19 +300,28 @@ class Layout:
         Returns (True, "") or (False, reason).  override sets
         override-checkout as if from the project pipeline entry.
         """
+        try:
+            self.chain(job, branch, entries, override)
+        except NoMatch as e:
+            return False, str(e)
+        return True, ""
+
+    def chain(self, job, branch, entries=(), override=None):
+        """Return the job variants that match on branch, parents included.
+
+        Raises NoMatch if the job would not freeze; see runs().
+        """
         overrides = {}
         if override:
             overrides[None] = override
         for e in entries:
             if e.override:
                 overrides[None] = e.override
-        try:
-            self._collect(job, branch, overrides, [], set())
-        except NoMatch as e:
-            return False, str(e)
-        return True, ""
+        found = []
+        self._collect(job, branch, overrides, [], set(), found)
+        return found
 
-    def _collect(self, name, branch, overrides, stack, seen):
+    def _collect(self, name, branch, overrides, stack, seen, found):
         if name in seen:
             return
         seen.add(name)
@@ -326,6 +337,7 @@ class Layout:
         if not matched:
             raise NoMatch(f"{name} has no variant matching "
                           f"{override or branch}")
+        found.extend(matched)
         for v in matched:
             local = dict(overrides)
             if v.override:
@@ -335,4 +347,5 @@ class Layout:
             else:
                 parent = v.parent
             if parent and parent not in stack:
-                self._collect(parent, branch, local, stack + [name], seen)
+                self._collect(parent, branch, local, stack + [name], seen,
+                              found)
