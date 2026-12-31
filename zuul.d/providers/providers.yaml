@@ -49,7 +49,7 @@
       - name: rocky-9-arm64
         image-id: 7ae14990-bd29-4886-928c-a6f8129b8cf2  # Rocky9-arm64
       - name: rocky-10
-        image-id: affefe06-ea0a-4a6a-8e05-adc28e4fab49  # Rocky10
+        image-id: affefe06-ea0a-4a6a-8e05-adc28e4fab49
       - name: rocky-10-arm64
         image-id: 15d3d26f-1717-4700-a2a0-51c84699e97a  # Rocky10-arm64
       - name: rocky-10-tenks
